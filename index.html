@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Nossa Retrospectiva 2026</title>
+  <meta name="description" content="Nossa retrospectiva 2026">
+  <meta name="theme-color" content="#08070f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Desktop Backdrop -->
+  <div class="desktop-ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Main Mobile-First 9:16 Shell -->
+  <div class="app-shell" id="appShell">
+    <div class="crt-overlay" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Top Stories HUD (VISÍVEL SOMENTE NA SEÇÃO DOS MESES) -->
+    <header class="story-hud" id="storyHud" aria-hidden="true">
+      <div class="progress-bars" id="progressBars" role="tablist" aria-label="Stories dos meses"></div>
+      <div class="hud-meta">
+        <div class="hud-left">
+          <span class="story-avatar" aria-hidden="true">26</span>
+          <span class="hud-label" id="hudLabel">Janeiro</span>
+        </div>
+        <div class="hud-right">
+          <span class="paused-pill" id="pausedPill">PAUSADO</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Discrete Sound Toggle (always accessible in corner) -->
+    <button class="corner-sound-btn" id="btnSound" type="button" aria-label="Alternar som" title="Som">
+      <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg class="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+
+    <!-- Slides Stage -->
+    <main class="slides-stage" id="slidesStage" aria-live="polite"></main>
+
+    <!-- Subtle Bottom Auto-Play Line (ONLY for non-story auto-advancing scenes) -->
+    <div class="scene-timer-bar" id="sceneTimerBar" aria-hidden="true">
+      <div class="scene-timer-fill" id="sceneTimerFill"></div>
+    </div>
+
+    <!-- Neon Confetti Canvas -->
+    <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
